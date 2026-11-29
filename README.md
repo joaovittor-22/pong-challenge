@@ -116,7 +116,7 @@ a aceleração das rebatidas, a bola em velocidade máxima sem atravessar a raqu
 o movimento por teclado e por clique, o tempo de reação e a estratégia da CPU, o modo adaptativo e a separação
 entre os níveis de dificuldade.
 
-## Ajustes rápidos
+## Ajustes Fáceis
 
 - Velocidade da bola, tamanho das raquetes e ângulos: objeto `CONFIG` em `js/engine.js`.
 - Níveis de dificuldade: objeto `LEVELS` em `js/ai.js`. Depois de mudar, rode `npm test` para conferir se os níveis
