@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pong Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top-bar">
+      <h1>Pong <span>Challenge</span></h1>
+      <div class="scoreboard" aria-live="polite">
+        <div class="side player">
+          <small>Você</small>
+          <strong id="player-score">0</strong>
+        </div>
+        <div class="match-info">
+          <span id="current-level">Médio</span>
+          <small id="goal">7 pontos para vencer</small>
+        </div>
+        <div class="side cpu">
+          <small>CPU</small>
+          <strong id="cpu-score">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="table">
+      <canvas id="court" tabindex="0" aria-label="Campo do jogo: use as setas ou clique para mover sua raquete"></canvas>
+
+      <!-- menu inicial: escolha da dificuldade -->
+      <div id="menu" class="overlay">
+        <div class="card">
+          <h2>Escolha a dificuldade</h2>
+          <div id="levels" class="levels"></div>
+          <label class="points">
+            Pontos para vencer
+            <select id="points">
+              <option value="5">5</option>
+              <option value="7">7</option>
+              <option value="11">11</option>
+            </select>
+          </label>
+          <button id="play" class="primary" type="button">Jogar</button>
+          <p class="hint">↑ ↓ ou W S movem a raquete · clique ou arraste no campo · P pausa · Esc menu · M som</p>
+        </div>
+      </div>
+
+      <div id="paused" class="overlay" style="display: none">
+        <div class="card small">
+          <h2>Pausado</h2>
+          <button id="resume" class="primary" type="button">Continuar</button>
+          <button class="open-menu secondary" type="button">Menu</button>
+        </div>
+      </div>
+
+      <div id="game-over" class="overlay" style="display: none">
+        <div class="card small">
+          <h2 id="game-over-title">Fim de jogo</h2>
+          <p id="game-over-score"></p>
+          <button id="play-again" class="primary" type="button">Jogar de novo</button>
+          <button class="open-menu secondary" type="button">Mudar dificuldade</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <!-- botões para mover a raquete com clique ou toque (segurar) -->
+      <div class="arrows">
+        <button class="arrow" type="button" data-direction="-1" aria-label="Mover para cima">▲</button>
+        <button class="arrow" type="button" data-direction="1" aria-label="Mover para baixo">▼</button>
+      </div>
+      <div class="actions">
+        <button id="pause-button" type="button">⏸ Pausar</button>
+        <button id="sound-button" type="button" aria-pressed="false">🔊 Som</button>
+        <button class="open-menu" type="button">☰ Menu</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- jQuery local: o jogo funciona sem internet -->
+  <script src="vendor/jquery-3.7.1.min.js"></script>
+  <!-- JavaScript puro: motor, algoritmo da CPU, desenho e som -->
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/game.js"></script>
+  <!-- jQuery: interface e controles -->
+  <script src="js/ui.js"></script>
+</body>
+</html>

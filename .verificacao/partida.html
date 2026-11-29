@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>verificação</title>
+<style>body{margin:0;background:#000} iframe{border:0;width:1000px;height:760px} pre{color:#fff;font:12px monospace}</style>
+</head><body>
+<iframe id="f" src="../index.html"></iframe>
+<pre id="log"></pre>
+<script>
+  // Página só para verificação automática: joga sozinha e registra o estado em #log.
+  const log = (m) => (document.getElementById("log").textContent += m + "\n");
+  const f = document.getElementById("f");
+  f.onload = () => {
+    const w = f.contentWindow;
+    w.addEventListener("error", (e) => log("ERRO JS: " + e.message + " (" + e.filename + ":" + e.lineno + ")"));
+    const $ = w.$;
+    const snap = (tag) => {
+      const s = w.Pong.game.state;
+      log(tag + " " + JSON.stringify({
+        t: +s.time.toFixed(2), running: w.Pong.game.running,
+        ball: [Math.round(s.ball.x), Math.round(s.ball.y), Math.round(s.ball.vx)],
+        playerY: Math.round(s.player.y), cpuY: Math.round(s.cpu.y), score: s.score,
+        menu: $("#menu").is(":visible"), paused: $("#paused").is(":visible"), over: $("#game-over").is(":visible"),
+        level: $("#current-level").text(),
+      }));
+    };
+    setTimeout(() => {
+      snap("inicio");
+      $(".level[data-level=hard]").trigger("click");
+      $("#play").trigger("click");
+    }, 200);
+    setTimeout(() => snap("apos-jogar"), 700);
+    setTimeout(() => $(w.document).trigger($.Event("keydown", { key: "ArrowDown" })), 800);
+    setTimeout(() => { $(w.document).trigger($.Event("keyup", { key: "ArrowDown" })); snap("seta-baixo"); }, 1300);
+    setTimeout(() => {
+      const r = w.document.getElementById("court").getBoundingClientRect();
+      $("#court").trigger($.Event("mousedown", { clientY: r.top + r.height * 0.1 }));
+      $(w.document).trigger("mouseup");
+    }, 1400);
+    setTimeout(() => snap("clique-no-topo"), 2400);
+    setTimeout(() => snap("bola-em-jogo"), 2600);
+    setTimeout(() => { $(w.document).trigger($.Event("keydown", { key: "p" })); snap("pausa"); }, 2800);
+    setTimeout(() => snap("pausado-ainda"), 3300);
+    setTimeout(() => { $("#resume").trigger("click"); }, 3400);
+    setTimeout(() => snap("retomado"), 3900);
+  };
+</script>
+</body></html>

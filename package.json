@@ -1,0 +1,10 @@
+{
+  "name": "pong-challenge",
+  "version": "1.0.0",
+  "description": "Pong com jQuery e JavaScript puro, CPU com dificuldade gerada por algoritmo",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "python3 -m http.server 8000"
+  }
+}
